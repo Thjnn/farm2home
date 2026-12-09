@@ -74,6 +74,7 @@ return [
         'to' => 'đến ngày',
         'date' => 'ngày',
         'status' => 'trạng thái',
+        'period' => 'kỳ',
         'code' => 'mã',
         'price' => 'giá',
         'role' => 'vai trò',

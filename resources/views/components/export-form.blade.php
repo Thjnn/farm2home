@@ -22,8 +22,9 @@
         <input type="hidden" name="status" value="{{ $status }}">
     @endif
     <button class="min-h-11 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">Xuất Excel</button>
+    {{-- Lỗi của form này nằm trong túi 'export' để không lẫn với lỗi của form khác trên trang. --}}
     @foreach (['period', 'date', 'status'] as $field)
-        @error($field)
+        @error($field, 'export')
             <p class="basis-full text-sm text-rose-700">{{ $message }}</p>
         @enderror
     @endforeach

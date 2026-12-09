@@ -63,9 +63,9 @@ class ListExportTest extends TestCase
 
     public function test_wrong_status_is_rejected(): void
     {
-        $this->actingAs($this->operator)->get(route('admin.exports.list', ['list' => 'orders', 'status' => 'resolved']))->assertSessionHasErrors('status');
-        $this->actingAs($this->operator)->get(route('admin.exports.list', ['list' => 'waste', 'status' => 'new']))->assertSessionHasErrors('status');
-        $this->actingAs($this->operator)->get(route('admin.exports.list', ['list' => 'batches', 'period' => 'quarter']))->assertSessionHasErrors('period');
+        $this->actingAs($this->operator)->get(route('admin.exports.list', ['list' => 'orders', 'status' => 'resolved']))->assertSessionHasErrorsIn('export', 'status');
+        $this->actingAs($this->operator)->get(route('admin.exports.list', ['list' => 'waste', 'status' => 'new']))->assertSessionHasErrorsIn('export', 'status');
+        $this->actingAs($this->operator)->get(route('admin.exports.list', ['list' => 'batches', 'period' => 'quarter']))->assertSessionHasErrorsIn('export', 'period');
     }
 
     public function test_shipper_and_guest_cannot_download(): void
@@ -106,5 +106,30 @@ class ListExportTest extends TestCase
     {
         $this->actingAs($this->operator)->get(route('admin.supply.index'))
             ->assertSee('id="export-date-supply" type="date" name="date" value="2026-12-10"', false);
+    }
+
+    public function test_export_errors_show_next_to_the_export_button(): void
+    {
+        $this->actingAs($this->operator)->from(route('admin.supply.index'))->followingRedirects()
+            ->get(route('admin.exports.list', ['list' => 'supply', 'period' => 'quarter']))
+            ->assertOk()
+            ->assertSee('Kỳ không hợp lệ.');
+    }
+
+    public function test_export_form_does_not_show_errors_of_other_forms(): void
+    {
+        $this->actingAs($this->operator)->from(route('admin.supply.index'))->followingRedirects()
+            ->post(route('admin.supply.store'), ['date' => '2026-12-01', 'source' => 'operator'])
+            ->assertOk()
+            ->assertDontSee('id="export-date-supply" type="date" name="date" value="2026-12-10" class="min-h-11 rounded-lg border border-stone-300 bg-white px-2 text-sm">
+                    <p', false)
+            ->assertDontSeeText('Ngày phải từ ngày');
+    }
+
+    public function test_orders_search_hides_export_button(): void
+    {
+        $this->actingAs($this->operator)->get(route('admin.orders.index', ['q' => 'DH26']))
+            ->assertOk()
+            ->assertDontSee(route('admin.exports.list', 'orders'));
     }
 }

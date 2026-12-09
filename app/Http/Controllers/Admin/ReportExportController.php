@@ -16,7 +16,7 @@ class ReportExportController extends Controller
 {
     public function __invoke(Request $request, ReportExportService $reports): StreamedResponse
     {
-        $data = $request->validate([
+        $data = $request->validateWithBag('export', [
             'period' => ['nullable', 'in:'.implode(',', ReportPeriod::PERIODS)],
             'date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before_or_equal:2100-12-31'],
         ]);

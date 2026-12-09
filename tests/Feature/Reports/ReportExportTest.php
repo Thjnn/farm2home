@@ -49,9 +49,9 @@ class ReportExportTest extends TestCase
 
     public function test_invalid_input_is_rejected(): void
     {
-        $this->actingAs($this->operator)->get(route('admin.reports.export', ['period' => 'quarter']))->assertSessionHasErrors('period');
-        $this->actingAs($this->operator)->get(route('admin.reports.export', ['date' => '09/12/2026']))->assertSessionHasErrors('date');
-        $this->actingAs($this->operator)->get(route('admin.reports.export', ['period' => 'week', 'date' => '9999-12-29']))->assertSessionHasErrors('date');
+        $this->actingAs($this->operator)->get(route('admin.reports.export', ['period' => 'quarter']))->assertSessionHasErrorsIn('export', 'period');
+        $this->actingAs($this->operator)->get(route('admin.reports.export', ['date' => '09/12/2026']))->assertSessionHasErrorsIn('export', 'date');
+        $this->actingAs($this->operator)->get(route('admin.reports.export', ['period' => 'week', 'date' => '9999-12-29']))->assertSessionHasErrorsIn('export', 'date');
     }
 
     public function test_dashboard_shows_export_form(): void

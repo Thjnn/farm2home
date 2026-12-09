@@ -1,5 +1,9 @@
 @php($weekdays = [1 => 'Thứ Hai', 2 => 'Thứ Ba', 3 => 'Thứ Tư', 4 => 'Thứ Năm', 5 => 'Thứ Sáu', 6 => 'Thứ Bảy', 7 => 'Chủ nhật'])
 <x-layouts.admin title="Giỏ định kỳ">
+    <x-slot:actions>
+        <x-export-form list="subscriptions" />
+    </x-slot:actions>
+
     <div class="mb-4 flex flex-wrap items-end gap-3">
         <form method="POST" action="{{ route('admin.subscriptions.generate') }}" class="flex flex-wrap items-end gap-3 rounded-xl border border-stone-200 bg-white p-4">
             @csrf

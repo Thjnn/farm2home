@@ -1,4 +1,8 @@
 <x-layouts.admin title="Kế hoạch thu hoạch">
+    <x-slot:actions>
+        <x-export-form list="harvest" :date="$defaultDate" />
+    </x-slot:actions>
+
     <form id="tao-ke-hoach" method="POST" action="{{ route('admin.harvest-plans.generate') }}" class="scroll-mt-6 mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-stone-200 bg-white p-4">
         @csrf
         <div>

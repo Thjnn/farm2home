@@ -7,6 +7,7 @@
 <x-layouts.admin title="Đơn hàng">
     <x-slot:actions>
         <a href="{{ route('admin.orders.create') }}" class="inline-flex min-h-11 items-center rounded-lg bg-emerald-700 px-4 font-semibold text-white hover:bg-emerald-800">Tạo đơn</a>
+        <x-export-form list="orders" :date="$date" :status="$status" />
     </x-slot:actions>
 
     {{-- Ngày giao: đổi ngày là lọc luôn; ‹ › nhảy ngày trước / sau, giữ trạng thái đang lọc. --}}

@@ -1,4 +1,8 @@
 <x-layouts.admin title="Sản lượng HTX báo">
+    <x-slot:actions>
+        <x-export-form list="supply" :date="$date" />
+    </x-slot:actions>
+
     <form method="GET" action="{{ route('admin.supply.index') }}" class="mb-4 flex flex-wrap items-end gap-3">
         <div>
             <label for="date" class="mb-1 block text-sm font-medium text-stone-700">Ngày thu hoạch</label>

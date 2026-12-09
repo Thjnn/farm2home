@@ -1,4 +1,8 @@
 <x-layouts.admin title="Bao bì thu hồi">
+    <x-slot:actions>
+        <x-export-form list="packaging-returns" :date="today()->toDateString()" period="month" />
+    </x-slot:actions>
+
     <form id="ghi-bao-bi" method="POST" action="{{ route('admin.packaging-returns.store') }}" class="scroll-mt-6 mb-6 grid gap-4 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-3">
         @csrf
         <x-field name="return_date" label="Ngày thu hồi" type="date" :value="today()->toDateString()" required />

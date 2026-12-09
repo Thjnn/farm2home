@@ -6,6 +6,10 @@
         : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100';
 @endphp
 <x-layouts.admin title="Phản hồi của khách">
+    <x-slot:actions>
+        <x-export-form list="feedbacks" :date="today()->toDateString()" :status="$status" period="month" />
+    </x-slot:actions>
+
     <nav class="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Lọc theo trạng thái">
         <a href="{{ route('admin.feedbacks.index') }}" @if ($status === null) aria-current="page" @endif
             class="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 font-medium {{ $chip($status === null) }}">

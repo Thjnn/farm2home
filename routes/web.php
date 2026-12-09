@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\FarmerController;
 use App\Http\Controllers\Admin\FeedbackController as AdminFeedbackController;
 use App\Http\Controllers\Admin\ForecastController;
 use App\Http\Controllers\Admin\HarvestPlanController;
+use App\Http\Controllers\Admin\ListExportController;
 use App\Http\Controllers\Admin\LoyaltyController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -35,6 +36,7 @@ use App\Http\Controllers\Public\OrderLookupController;
 use App\Http\Controllers\Public\ProductPageController;
 use App\Http\Controllers\Shipper\DeliveryController as ShipperDeliveryController;
 use App\Http\Middleware\RememberListUrl;
+use App\Services\ListExportService;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -111,6 +113,7 @@ Route::middleware(['auth', 'role:admin,operator', RememberListUrl::class])->pref
     Route::get('sessions', [SessionReportController::class, 'index'])->name('sessions.index');
     Route::post('sessions/unmet', [SessionReportController::class, 'storeUnmet'])->name('sessions.unmet');
     Route::get('reports/export', ReportExportController::class)->name('reports.export');
+    Route::get('exports/{list}', ListExportController::class)->whereIn('list', ListExportService::LISTS)->name('exports.list');
 
     Route::get('harvest-plans', [HarvestPlanController::class, 'index'])->name('harvest-plans.index');
     Route::post('harvest-plans/generate', [HarvestPlanController::class, 'generate'])->name('harvest-plans.generate');

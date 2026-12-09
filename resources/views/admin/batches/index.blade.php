@@ -1,4 +1,8 @@
 <x-layouts.admin title="Lô hàng">
+    <x-slot:actions>
+        <x-export-form list="batches" :date="$date" />
+    </x-slot:actions>
+
     <div class="mb-4 flex flex-wrap items-end gap-3">
         <form method="GET" action="{{ route('admin.batches.index') }}" class="flex flex-wrap items-end gap-3">
             <div>

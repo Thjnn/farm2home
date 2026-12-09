@@ -12,6 +12,7 @@ use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use DateTimeInterface;
 use OpenSpout\Common\Entity\Cell;
+use OpenSpout\Common\Entity\Cell\StringCell;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Writer\XLSX\Writer;
@@ -226,6 +227,11 @@ class ReportExportService
                 $hasTime = $value->format('H:i:s') !== '00:00:00';
 
                 return Cell::fromValue(DateTimeImmutable::createFromInterface($value), $hasTime ? $this->dateTimeStyle : $this->dateStyle);
+            }
+
+            // Chữ khách gõ (tên, nhận xét) có thể bắt đầu bằng "=": luôn ghi là chữ, không thành công thức.
+            if (is_string($value)) {
+                return new StringCell($value, null);
             }
 
             return Cell::fromValue($value);

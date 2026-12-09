@@ -18,7 +18,7 @@ class ReportExportController extends Controller
     {
         $data = $request->validate([
             'period' => ['nullable', 'in:'.implode(',', ReportPeriod::PERIODS)],
-            'date' => ['nullable', 'date_format:Y-m-d'],
+            'date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before_or_equal:2100-12-31'],
         ]);
 
         $period = ReportPeriod::containing($data['period'] ?? 'month', CarbonImmutable::parse($data['date'] ?? today()));

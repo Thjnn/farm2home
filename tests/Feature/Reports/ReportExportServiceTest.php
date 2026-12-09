@@ -3,6 +3,7 @@
 namespace Tests\Feature\Reports;
 
 use App\Models\Customer;
+use App\Models\Feedback;
 use App\Models\HarvestPlan;
 use App\Models\HarvestPlanItem;
 use App\Models\Order;
@@ -14,6 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use OpenSpout\Reader\XLSX\Reader;
 use Tests\Support\BuildsCatalog;
 use Tests\TestCase;
+use ZipArchive;
 
 class ReportExportServiceTest extends TestCase
 {
@@ -140,5 +142,21 @@ class ReportExportServiceTest extends TestCase
         $this->assertContains('Mưa', $rows[1]);
         $this->assertContains(10, $rows[1]);
         $this->assertContains(8, $rows[1]);
+    }
+
+    public function test_text_starting_with_equals_is_written_as_plain_text_not_a_formula(): void
+    {
+        Feedback::factory()->create(['comment' => '=1+1', 'created_at' => '2026-11-10 10:00:00']);
+        $path = tempnam(sys_get_temp_dir(), 'f2h').'.xlsx';
+        app(ReportExportService::class)->write(ReportPeriod::containing('month', CarbonImmutable::parse('2026-11-15')), $path);
+
+        $zip = new ZipArchive;
+        $zip->open($path);
+        $feedbackSheet = $zip->getFromName('xl/worksheets/sheet6.xml');
+        $zip->close();
+        unlink($path);
+
+        $this->assertStringContainsString('=1+1', $feedbackSheet);
+        $this->assertStringNotContainsString('<f>', $feedbackSheet);
     }
 }

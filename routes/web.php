@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PackagingReturnController;
 use App\Http\Controllers\Admin\PackingController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ReportExportController;
 use App\Http\Controllers\Admin\SessionReportController;
 use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\Admin\SupplyController;
@@ -109,6 +110,7 @@ Route::middleware(['auth', 'role:admin,operator', RememberListUrl::class])->pref
     Route::post('forecasts/backfill', [ForecastController::class, 'backfill'])->name('forecasts.backfill');
     Route::get('sessions', [SessionReportController::class, 'index'])->name('sessions.index');
     Route::post('sessions/unmet', [SessionReportController::class, 'storeUnmet'])->name('sessions.unmet');
+    Route::get('reports/export', ReportExportController::class)->name('reports.export');
 
     Route::get('harvest-plans', [HarvestPlanController::class, 'index'])->name('harvest-plans.index');
     Route::post('harvest-plans/generate', [HarvestPlanController::class, 'generate'])->name('harvest-plans.generate');

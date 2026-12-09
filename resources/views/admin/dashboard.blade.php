@@ -77,6 +77,24 @@
                 <p class="basis-full text-sm text-rose-700">{{ $message }}</p>
             @enderror
         </form>
+        {{-- Xuất Excel cả kỳ chứa ngày đã chọn (ngày, tuần thứ Hai–Chủ nhật, tháng, năm). --}}
+        <form method="GET" action="{{ route('admin.reports.export') }}" class="flex flex-wrap items-center gap-2">
+            <label for="export-period" class="sr-only">Kỳ báo cáo</label>
+            <select id="export-period" name="period" class="min-h-11 rounded-lg border border-stone-300 bg-white px-2 text-sm">
+                @foreach (['day' => 'Ngày', 'week' => 'Tuần', 'month' => 'Tháng', 'year' => 'Năm'] as $value => $label)
+                    <option value="{{ $value }}" @selected(old('period', 'month') === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
+            <label for="export-date" class="sr-only">Ngày thuộc kỳ</label>
+            <input id="export-date" type="date" name="date" value="{{ old('date', $todayDate) }}" class="min-h-11 rounded-lg border border-stone-300 bg-white px-2 text-sm">
+            <button class="min-h-11 rounded-lg border border-emerald-700 bg-white px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-50">Xuất Excel</button>
+            @error('period')
+                <p class="basis-full text-sm text-rose-700">{{ $message }}</p>
+            @enderror
+            @error('date')
+                <p class="basis-full text-sm text-rose-700">{{ $message }}</p>
+            @enderror
+        </form>
     </x-slot:actions>
 
     {{-- Việc cần làm: mỗi thẻ dẫn tới đúng trang; còn việc thì nổi màu, xong thì mờ. --}}
